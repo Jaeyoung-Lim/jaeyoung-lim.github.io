@@ -54,74 +54,19 @@
 					<div id="research" class="section">
           <div>
   					<h3>Research Statement</h3>
-					<h4>Information-Driven Autonomous Aerial Systems for Large-Scale Environments</h4>
 					<p class="about">
 						My vision is that autonomous aerial systems should understand, reason over, and exploit environmental processes for efficient and effective monitoring.
-						Having deployed autonomous aerial systems in both academic and industry contexts across a wide range of environments, I have found that autonomy typically stops at execution:
-						the vehicle flies a mission planned by an expert, while environmental effects such as wind and ocean currents are treated as disturbances.
+						In deployed systems, autonomy typically stops at execution: the vehicle flies a mission planned by an expert, while environmental effects such as wind are treated as disturbances.
 						This results in conservative performance and inefficient data gathering.
-						My research addresses this through three directions: (1) safe navigation under limited maneuverability, (2) belief-based information maximization, and (3) information-driven navigation,
-						enabling systems to reason over environmental effects for more efficient navigation and more effective information gathering.
-					</p>
-
-					<h4>1. Safe Navigation Under Limited Maneuverability</h4>
-					<p class="about">
-						Underactuated systems such as fixed-wing aerial vehicles offer long endurance and large area coverage, making them well suited for large-scale environmental monitoring.
-						However, their limited maneuverability makes ensuring safety challenging.
-						I have addressed this by making inevitable collision state (ICS) computation tractable using periodic paths, and by improving the planner's onboard real-time performance through faster Dubins path computation.
-						This enabled the first demonstration of autonomous fixed-wing flight in mountainous terrain compliant with EU regulations, which was subsequently integrated into a fully autonomous avalanche-mapping mission deployed in the Swiss Alps.
-						I have further improved flight performance by extending the Dubins airplane path representation and by accounting for the energetic impact of wind.
+						My research addresses this through three directions: safe navigation under limited maneuverability, belief-based information maximization, and information-driven navigation.
 					</p>
 					<p class="about">
-						<i>Future direction: risk-aware extreme low-altitude navigation.</i>
-						Current approaches rely on prior terrain and wind information, requiring large terrain margins (around 50&nbsp;m) to account for unknown obstacles and vegetation.
-						Operating in extreme proximity to the terrain would open new opportunities, such as monitoring under forest canopies or picking up payloads from steep glacier surfaces.
-						I will extend ICS safety evaluation from a known terrain map to a learned distribution over environments, combining coarse terrain and canopy priors with learned predictions of near-surface wind,
-						and add onboard perception from sensors such as vision and radar to improve situational awareness and tighten bounds on the probability of entering an ICS.
-					</p>
-
-					<h4>2. Belief-Based Information Maximization</h4>
-					<p class="about">
-						Unlike passive sensing platforms, autonomous systems can decide where to measure.
-						Planning to maximize information, however, is a belief-space planning problem, which is intractable in general.
-						Most informative planning approaches sidestep this by treating information as a function of state, ignoring earlier measurements.
-						I instead define information with respect to the task, and choose representations in which belief-dependent information remains tractable.
-						For aerial photogrammetry, I quantified information for online view planning using the Fisher information of the offline reconstruction process,
-						and showed that active view planning can run onboard in real time using Monte Carlo Tree Search as part of the autonomous avalanche-mapping system.
-						The same principle extends to cooperative settings: an aerial scout explores the terrain to find the optimal path for a ground rover,
-						and the rover's guaranteed-optimal path can be discovered without the scout exhaustively covering the environment.
-					</p>
-					<p class="about">
-						<i>Future direction: physics-informed predictive models for information gathering.</i>
-						Information gain is commonly evaluated assuming independent measurement outcomes under simplistic probabilistic models, yet real-world measurements are often highly correlated.
-						Predicting the distribution of future measurements given the current belief can therefore inform the next action.
-						I will develop physics-informed generative environment models, where physics provides the structure and generative models such as conditional flow matching capture the remaining multimodal uncertainty.
-						Conditioned on coarse priors such as weather forecasts and on onboard measurements, these models can be sampled to estimate the expected value of candidate actions, and generalize to new sites where dense ground truth is unavailable.
-					</p>
-
-					<h4>3. Information-Driven Navigation</h4>
-					<p class="about">
-						The environment significantly influences a vehicle's navigational performance, so information about the environment can itself be used to improve navigation, which requires carefully balancing exploration and exploitation.
-						I formulate cross-country soaring as a stochastic shortest path problem, representing thermals as random variables so that the planner reasons about whether a thermal will provide lift and about the risk of failing to find it.
-						To handle unknown thermal locations, a set of plausible environment models is sampled to evaluate a large number of candidate solutions.
-						In real-world flight tests, this significantly multiplied flight time.
-						I also work on extracting energy from wind shear through dynamic soaring using robust trajectory optimization, and on flight envelope protection for aggressive maneuvering using control barrier functions.
-					</p>
-					<p class="about">
-						<i>Future direction: environment representation and exploitation with collaborative robotic teams.</i>
-						Environment information gathered by a single vehicle is valuable to the whole team, much as storks use information from others to extend the navigation performance of the whole flock.
-						This requires, first, a representation of the environment and its uncertainty compact enough to be communicated between agents; I will develop learned latent representations that vehicles can exchange and fuse into a common belief.
-						Second, agents need to coordinate their actions to benefit the whole fleet; I will develop tractable multi-agent belief-space planning by sampling environment scenarios from the shared model and decomposing decisions across vehicles.
-					</p>
-
-					<h4>Field Deployments</h4>
-					<p class="about">
-						I validate these approaches through field deployments in demanding environments:
-						safe low-altitude fixed-wing navigation through steep mountainous terrain;
-						autonomous large-scale avalanche mapping in the Swiss Alps with active view planning for photogrammetry, as well as a multirotor with adaptive landing gear that lands on steep snow slopes for penetration-based snow stratigraphy measurements;
-						and ongoing autonomous soaring campaigns demonstrating extended endurance through thermal, orographic, and dynamic soaring.
-						My research has been funded by DARPA (Albatross program), the WSL Institute for Snow and Avalanche Research SLF, and Innosuisse.
-						I also maintain the simulation component of the open-source PX4 Autopilot, building infrastructure that others use to deploy their own research.
+						I make safety evaluation tractable for fixed-wing vehicles with limited maneuverability, enabling the first autonomous fixed-wing flight in mountainous terrain compliant with EU regulations.
+						I develop belief-based informative planning methods, such as Fisher information based active view planning for photogrammetry, that run onboard in real time.
+						I also exploit the environment itself to improve navigation, such as planning cross-country thermal soaring under uncertainty and dynamic soaring to extract energy from the wind.
+						Looking forward, I am working toward risk-aware extreme low-altitude navigation, physics-informed generative environment models for information gathering, and collaborative robotic teams that share and exploit environment information.
+						I validate these approaches through field deployments, including autonomous large-scale avalanche mapping and snow stratigraphy measurements in the Swiss Alps, and autonomous soaring.
+						Beyond research, I maintain the simulation component of the open-source PX4 Autopilot to make these capabilities broadly accessible to the robotics community.
 					</p>
           <img class="thumbnail" src="resources/images/DSC04360.JPG">
           </div>
